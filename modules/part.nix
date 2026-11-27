@@ -18,6 +18,7 @@ in
       nixpkgs-config
       port-magic
       reflection
+      shell-config
       ssh
       systemd-extras
     ];
