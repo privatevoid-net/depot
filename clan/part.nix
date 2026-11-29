@@ -4,6 +4,7 @@
   imports = [
     ./adapter.nix
     ./inventory/ssh.nix
+    ./inventory/root-password.nix
   ];
 
   clan = {
