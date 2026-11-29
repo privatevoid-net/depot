@@ -32,6 +32,7 @@ in
       effect-receiver
       external-storage
       fail2ban
+      hardened
       motd
       networking
       nix-config
