@@ -6,9 +6,6 @@
       # Hardware
       ./hardware-configuration.nix
 
-      # Plumbing
-      ./modules/redis
-
       # Services
       ./services/backbone-routing
       depot.nixosModules.hyprspace
