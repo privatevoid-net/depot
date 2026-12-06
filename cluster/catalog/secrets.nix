@@ -24,10 +24,15 @@ in
               setupCommands = secretFile: nodes: let
                 agenixKeysJson = mkKeys secretFile nodes;
               in ''
-                export RULES='${agenixRules}'
-                export AGENIX_KEYS_JSON='${agenixKeysJson}'
+                agenixKeysJson="$(mktemp)"
+                trap "rm -f $agenixKeysJson" EXIT
+                ${pkgs.jq}/bin/jq < '${agenixKeysJson}' > "$agenixKeysJson" \
+                  --arg dir "$PRJ_ROOT/cluster/secrets/" \
+                  'with_entries(.key |= $dir + .)'
+                export AGENIX_RULES='${agenixRules}'
+                export AGENIX_KEYS_JSON="$agenixKeysJson"
                 mkdir -p "$PRJ_ROOT/cluster/secrets"
-                cd "$PRJ_ROOT/cluster/secrets"
+                secretFile="$PRJ_ROOT/cluster/secrets/${secretFile}"
               '';
             in (lib.optionalAttrs (secretConfig.generate != null) {
               generateSecret = {
@@ -36,12 +41,12 @@ in
                   secretFile = "${svcName}-${secretName}.age";
                 in ''
                   ${setupCommands secretFile secretConfig.nodes}
-                  ${withSystem system secretConfig.generate} | agenix -e '${secretFile}'
+                  ${withSystem system secretConfig.generate} | agenix -e "$secretFile"
                 '' else lib.concatStringsSep "\n" (map (node: let
                   secretFile = "${svcName}-${secretName}-${node}.age";
                 in ''
                   ${setupCommands secretFile [ node ]}
-                  ${withSystem system secretConfig.generate} | agenix -e '${secretFile}'
+                  ${withSystem system secretConfig.generate} | agenix -e "$secretFile"
                 '') secretConfig.nodes);
               };
             }) // (if secretConfig.shared then let
@@ -51,7 +56,7 @@ in
                 description = "Edit this secret";
                 command = ''
                   ${setupCommands secretFile secretConfig.nodes}
-                  agenix -e '${secretFile}'
+                  agenix -e "$secretFile"
                 '';
               };
             } else lib.mapAttrs' (name: lib.nameValuePair "editSecretInstance-${name}") (lib.genAttrs secretConfig.nodes (node: let
@@ -60,7 +65,7 @@ in
               description = "Edit this secret for '${node}'";
               command = ''
                 ${setupCommands secretFile [ node ]}
-                agenix -e '${secretFile}'
+                agenix -e "$secretFile"
               '';
             })));
           };
