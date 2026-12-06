@@ -14,6 +14,7 @@
       ];
       imap = [
         ./imap.nix
+        ./imapfilter.nix
         ./certificate.nix
       ];
     };
@@ -21,6 +22,9 @@
       dkimKey = {
         nodes = smtp;
         owner = "rspamd";
+      };
+      imapfilterCredentials = {
+        nodes = imap;
       };
     };
   };
