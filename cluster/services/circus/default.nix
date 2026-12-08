@@ -2,34 +2,27 @@
 
 {
   services.circus = {
-    nodes.server = [ "thousandman" ];
+    nodes.server = config.services.manic-systems-infrastructure.nodes.host;
     nixos.server = [ ./server.nix ];
-    meshLinks.server.circusServer.link.protocol = "http";
     secrets = with config.services.circus.nodes; {
       s3Credentials = {
         nodes = server;
-        owner = "root";
       };
       cacheKey = {
         nodes = server;
-        owner = "circus";
       };
       s3CacheKey = {
         nodes = server;
-        owner = "circus";
       };
       webhookSecretsEncryptionKey = {
         nodes = server;
-	owner = "circus";
       };
     };
   };
 
-  ways = let
-    host = builtins.head config.services.circus.nodes.server;
-  in config.lib.forService "circus" {
+  ways = config.lib.forService "circus" {
     ci = {
-      target = config.hostLinks.${host}.circusServer.url;
+      target = "http://10.2.100.1:30001";
       domainSuffix = "manic.systems";
     };
   };
