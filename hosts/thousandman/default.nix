@@ -15,6 +15,10 @@ rec {
       addr = "10.1.0.100";
       link = "vstub";
     };
+    vbridge = {
+      addr = "10.2.100.254";
+      link = "vbridge";
+    };
   };
 
   hardware = {
