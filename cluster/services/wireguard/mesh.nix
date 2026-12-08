@@ -1,4 +1,4 @@
-{ cluster, config, depot, ... }:
+{ cluster, config, depot, lib, ... }:
 let
   inherit (config.networking) hostName;
 
@@ -6,12 +6,14 @@ let
 
   mkPeer = peerName: let
     peerLink = cluster.config.hostLinks.${peerName}.mesh;
+    inherit (depot.hours.${peerName}) interfaces;
   in {
     publicKey = peerLink.extra.pubKey;
     allowedIPs = [
       "${peerLink.extra.meshIp}/32"
-      "${depot.hours.${peerName}.interfaces.vstub.addr}/32"
-    ] ++ peerLink.extra.extraRoutes;
+      "${interfaces.vstub.addr}/32"
+    ] ++ peerLink.extra.extraRoutes
+    ++ lib.optional (interfaces ? vbridge) "${interfaces.vbridge.addr}/24";
     endpoint = peerLink.tuple;
   };
 in
