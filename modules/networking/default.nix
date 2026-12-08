@@ -47,5 +47,20 @@ in
         };
       };
     })
+    (lib.mkIf (interfaces ? vbridge) {
+      netdevs."40-vbridge" = {
+        netdevConfig = {
+          Name = "vbridge";
+          Kind = "bridge";
+        };
+      };
+      networks."40-vbridge" = {
+        matchConfig.Name = interfaces.vbridge.link;
+        networkConfig = {
+          DHCP = false;
+          Address = "${interfaces.vbridge.addr}/24";
+        };
+      };
+    })
   ];
 }
