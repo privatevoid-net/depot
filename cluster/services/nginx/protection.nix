@@ -1,43 +1,33 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 
 let
-  cfg = config.services.nginx.countersiege;
+  cfg = config.services.nginx.protection;
 
-  bomb = pkgs.fetchurl {
-    url = "https://github.com/google/google-ctf/raw/8ea1054a4a6af49e8cf14e10896dc94d73126a29/2019/finals/misc-stuffed-finals/app/bomb.br";
-    sha256 = "sha256-q0uzkieZIloW2roWy7wnj8lZMbCYJWxNHBryWg/S2X4=";
-  };
-
-  bombConfig = {
-    alias = bomb;
+  dropConfig = {
     extraConfig = ''
-      add_header Content-Encoding "br";
-      add_header Content-Disposition "inline";
-      types { }
-      default_type application/html;
-      limit_rate 16k;
+      return 444;
     '';
   };
 in
 
 {
   options.services.nginx = {
-    countersiege = {
+    protection = {
       locations = lib.mkOption {
         type = lib.types.listOf lib.types.str;
       };
     };
     virtualHosts = lib.mkOption {
       type = lib.types.attrsOf (lib.types.submodule ({ config, ... }: {
-        options.countersiege = {
-          enable = lib.mkEnableOption "Countersiege" // { default = true; };
+        options.protection = {
+          enable = lib.mkEnableOption "Protection" // { default = true; };
           locations = lib.mkOption {
             type = lib.types.listOf lib.types.str;
           };
         };
         config = {
-          locations = lib.mkIf config.countersiege.enable (lib.genAttrs config.countersiege.locations (lib.const bombConfig));
-          countersiege = {
+          locations = lib.mkIf config.protection.enable (lib.genAttrs config.protection.locations (lib.const dropConfig));
+          protection = {
             inherit (cfg) locations;
           };
         };
@@ -46,7 +36,7 @@ in
   };
 
   config.services.nginx = {
-    countersiege.locations = [
+    protection.locations = [
       "~ ^/\\.env$"
       "~ ^/\\.env\\."
       "~ ^/\\.DS_Store"
