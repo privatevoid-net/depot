@@ -10,7 +10,6 @@ in
 {
   security.acme.certs."internal.${domain}" = {
     domain = "*.internal.${domain}";
-    extraDomainNames = [ "*.internal.${domain}" ];
     dnsProvider = "exec";
     group = "nginx";
     postRun = ''
