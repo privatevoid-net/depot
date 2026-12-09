@@ -13,6 +13,7 @@ in
       homeserver = [
         ./homeserver.nix
         ./bridges/discord.nix
+        ./bridges/irc.nix
       ];
     };
     secrets = let
@@ -53,6 +54,7 @@ in
     stun.target = homeserverAddrs;
     turn.target = homeserverAddrs;
     "discord.bridges.matrix".target = homeserverAddrs;
+    "irc.bridges.matrix".target = homeserverAddrs;
   };
 
   ways = config.lib.forService "matrix" {
