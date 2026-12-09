@@ -50,10 +50,20 @@ in
       "~ ^/\\.env$"
       "~ ^/\\.env\\."
       "~ ^/\\.DS_Store"
+      "~ ^/terraform\\.tfstate$"
+      "~ ^/\\.bash_history$"
+      "~ ^/\\.npmrc$"
+      "~ ^/backup\\.sql$"
+      "~ ^/backup\\.zip$"
+      "~ ^/backup\\.tar\\.gz$"
+      "~ ^/dump\\.sql$"
+      "~ ^/llms\\.txt$"
+      "~ ^/\\.svn/"
+      "~ ^/\\.ssh/"
       # comedy gold
       "~ ^/cgi-bin/"
       "~ ^/wp-admin/"
-      "~ ^/wp-config\\.php"
+      "~ ^/+[A-Za-z0-9_-]*\\.php"
       # docker
       "~ ^/docker-compose"
       # cloud credentials
@@ -73,6 +83,8 @@ in
       # ms exchange
       "~ ^/ecp/Current/"
       "~ ^/owa/auth/"
+      # no idea what this is but it can't be good
+      "~ ^/zzcanary-"
     ];
   };
 }
