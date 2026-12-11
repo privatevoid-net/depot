@@ -45,6 +45,8 @@
         "~*Hello from Palo Alto Networks" 1;
         "~*Edg/[0-9]" 1;
         "~*Trident/[0-9]" 1;
+        "~*RiverBot" 1;
+        "~*https://[a-z0-9-]*\.ai/" 1;
         }
     '';
 
