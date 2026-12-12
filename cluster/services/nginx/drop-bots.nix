@@ -47,10 +47,10 @@
       banaction = "xdp";
       findtime = "3600";
       maxretry = "1";
-      bantime = "24h";
-      "bantime.maxtime" = "672h";
-      "bantime.rndtime" = "1h";
-      "bantime.factor" = "16";
+      bantime = "168h";
+      "bantime.maxtime" = "8760h";
+      "bantime.rndtime" = "24h";
+      "bantime.factor" = "4";
     };
   };
 }
