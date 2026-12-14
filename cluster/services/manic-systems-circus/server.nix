@@ -1,7 +1,7 @@
 { cluster, config, lib, ... }:
 
 let
-  inherit (cluster.config.services.circus) secrets;
+  inherit (cluster.config.services.manic-systems-circus) secrets;
   mountSecret = name: source: "${source}:/run/host/credentials/circus.${name}:rootidmap";
 in
 
