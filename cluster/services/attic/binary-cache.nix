@@ -34,6 +34,10 @@ with depot.lib.nginx;
             url = "https://cache-api.${depot.lib.meta.domain}/nix-store";
             priority = 45;
           }
+          {
+            url = "https://circus.${depot.lib.meta.domain}/nix-cache";
+            priority = 60;
+          }
         ];
       };
       manic-systems.settings = {
