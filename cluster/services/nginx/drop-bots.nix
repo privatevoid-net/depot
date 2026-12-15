@@ -17,6 +17,8 @@
         default 0;
         "~\bmanic-bot\b" 0;
         "~\bhttps://continuwuity\.org\b" 0;
+        "~\bSynapse\b" 0;
+        "~\btuwunel\b" 0;
         "~*Windows NT 6\.[0-9]" 1;
         "~*Android [56]\.0" 1;
         "~*Chrome/13[0-4]\." 1;
