@@ -96,5 +96,6 @@ in
   services.fail2ban.jails.postfix.settings = {
     mode = "extra";
     findtime = "43200";
+    bantime = "24h";
   };
 }
