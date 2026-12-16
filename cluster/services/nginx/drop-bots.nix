@@ -15,22 +15,7 @@
     services.nginx.appendHttpConfig = ''
       map $http_user_agent $drop_ua {
         default 0;
-        ~*Amazonbot 1;
-        ~*BacklinksExtendedBot 1;
-        ~*Bytespider 1;
-        ~*ClaudeBot 1;
-        ~*DataForSeoBot 1;
-        ~*DotBot 1;
-        ~*GPTBot 1;
-        ~*Googlebot 1;
-        ~*ImagesiftBot 1;
-        ~*MJ12Bot 1;
-        ~*OAI-SearchBot 1;
-        ~*SemrushBot 1;
-        ~*YandexBot 1;
-        ~*bingbot 1;
-        ~*meta-externalagent 1;
-        ~*meta-webindexer 1;
+        "~\bmanic-bot\b" 0;
         "~*Windows NT 6\.[0-9]" 1;
         "~*Android [56]\.0" 1;
         "~*Chrome/13[0-4]\." 1;
@@ -39,14 +24,15 @@
         "~*Chrome/[0-9]\." 1;
         "~*Firefox/[0-9][0-9]\." 1;
         "~*Firefox/[0-9]\." 1;
-        ~*Brightbot 1;
-        ~*AhrefsBot 1;
         ~*TerraCotta 1;
         "~*Hello from Palo Alto Networks" 1;
         "~*Edg/[0-9]" 1;
         "~*Trident/[0-9]" 1;
-        "~*RiverBot" 1;
         "~*https://[a-z0-9-]*\.ai/" 1;
+        "~\b[A-Za-z0-9-]+[Bb]ot\b" 1;
+        "~\b[A-Za-z0-9-]+[Ss]pider\b" 1;
+        "~\b[A-Za-z0-9-]+[Cc]rawler\b" 1;
+        "~\bmeta-[a-z-]+\b" 1;
         }
     '';
 
